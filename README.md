@@ -5,7 +5,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?logo=fastapi)](https://fastapi.tiangolo.com)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-DocuMind is a Python Retrieval-Augmented Generation (RAG) document question-answering project built for an AI engineering portfolio. It ingests PDF, plain-text, and Markdown files, indexes chunk embeddings locally in ChromaDB, retrieves top-k passages filtered by a cosine similarity threshold, and generates cited answers via Google Gemini behind a `BaseLLMClient` protocol—complete with a FastAPI backend, Streamlit UI, SQLite interaction logging, and an evaluation harness.
+DocuMind is a Python-based Retrieval-Augmented Generation (RAG) system for document question answering. It ingests PDF, plain-text, and Markdown files, indexes document embeddings locally in ChromaDB, retrieves relevant passages using top-k search and a configurable cosine similarity threshold, and generates answers with source citations through Google Gemini. The system includes a FastAPI backend, a Streamlit interface, SQLite interaction logging, and an evaluation harness.
 
 ---
 
