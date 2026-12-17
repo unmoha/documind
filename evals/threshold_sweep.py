@@ -1,4 +1,4 @@
-"""Per-question retrieval scores and a threshold sweep (use the dev set only)."""
+"""Compare keyword coverage across different top_k values."""
 
 import argparse
 from pathlib import Path
@@ -12,43 +12,73 @@ from evals.run_eval import load_dataset
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument(
+        "--top-k-values", default="4,6,8,10",
+        help="Comma-separated top_k values to compare.",
+    )
     args = parser.parse_args()
+
+    top_k_values = sorted(
+        {int(value.strip()) for value in args.top_k_values.split(",")}
+    )
+    if not top_k_values or any(k < 1 or k > 20 for k in top_k_values):
+        raise SystemExit("Every top_k value must be between 1 and 20.")
+
+    cases = load_dataset(args.dataset)
+    max_k = max(top_k_values)
 
     store = ChromaVectorStore()
     if store.count() == 0:
         raise SystemExit("Empty store: ingest the eval document first.")
+
     retriever = Retriever(
-        embedder=SentenceTransformerEmbedder(), store=store, threshold=0.0
+        embedder=SentenceTransformerEmbedder(),
+        store=store,
+        top_k=max_k,
+        threshold=0.0,
     )
 
-    rows = []
-    for case in load_dataset(args.dataset):
-        result = retriever.retrieve(case.question)
-        text = " ".join(c.text for c in result.chunks).lower()
-        found = [kw.lower() in text for kw in case.expected_keywords]
-        rows.append(
-            (
-                case.id,
-                case.answerable,
-                result.best_score or 0.0,
-                (all(found) if found else None),
-                case.question[:70],
-            )
+    results = []
+    for case in cases:
+        result = retriever.retrieve(case.question, top_k=max_k)
+        results.append((case, result))
+
+    print(f"Store chunks: {store.count()} | Questions: {len(cases)}")
+    print(f"Comparing top_k values: {top_k_values}")
+
+    answerable = [(case, result) for case, result in results if case.answerable]
+    unanswerable = [(case, result) for case, result in results if not case.answerable]
+
+    print("\nANSWERABLE QUESTIONS")
+    print("top_k | all keywords found | partial keyword coverage")
+    for k in top_k_values:
+        complete = 0
+        total_keywords = 0
+        found_keywords = 0
+
+        for case, result in answerable:
+            text = " ".join(chunk.text for chunk in result.chunks[:k]).lower()
+            found = [
+                keyword.lower() in text
+                for keyword in case.expected_keywords
+            ]
+            if found and all(found):
+                complete += 1
+            total_keywords += len(found)
+            found_keywords += sum(found)
+
+        recall = found_keywords / max(1, total_keywords)
+        print(
+            f"{k:>5} | {complete}/{len(answerable)}"
+            f"{'':<13} | {recall:.1%}"
         )
 
-    print(f"store chunks: {store.count()} | questions: {len(rows)}\n")
-    print("id    answerable  best_score  keywords_in_top_k  question")
-    for qid, ans, score, kw, q in sorted(rows, key=lambda r: -r[2]):
-        print(f"{qid:<5} {str(ans):<11} {score:>10.3f}  {str(kw):<17}  {q}")
-
-    answerable = [r for r in rows if r[1]]
-    unanswerable = [r for r in rows if not r[1]]
-    print("\nthreshold | answerable kept | unanswerable refused")
-    for i in range(30, 91, 5):
-        t = i / 100
-        kept = sum(r[2] >= t for r in answerable) / max(1, len(answerable))
-        refused = sum(r[2] < t for r in unanswerable) / max(1, len(unanswerable))
-        print(f"{t:>9.2f} | {kept:>15.0%} | {refused:>20.0%}")
+    print("\nUNANSWERABLE QUESTIONS")
+    print("These scores show retrieval similarity, not proof of false evidence.")
+    for case, result in unanswerable:
+        print(
+            f"{case.id}: best_score={result.best_score or 0.0:.3f}"
+        )
 
 
 if __name__ == "__main__":

@@ -4,5 +4,12 @@
   {"id": "d3", "question": "To what level did urban poverty fall by 2016?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["14.8"], "answerable": true},
   {"id": "d4", "question": "What did rural poverty fall to between 2011 and 2016?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["25.6"], "answerable": true},
   {"id": "d5", "question": "What was Ethiopia's average annual growth rate from 2003 to 2010?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["11.4"], "answerable": true},
-  {"id": "d6", "question": "To what percentage did primary school enrollment rise by 2019?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["91 percent"], "answerable": true}
+  {"id": "d6", "question": "To what percentage did primary school enrollment rise by 2019?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["91 percent"], "answerable": true},
+  {"id": "d7", "question": "In the mid-2000s, what share of the population lived below the national poverty line?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["38.7"], "answerable": true},
+  {"id": "d8", "question": "What percentage of children were enrolled in primary school by 2019?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["91 percent"], "answerable": true},
+  {"id": "d9", "question": "What was the national poverty headcount in 2015, and what share of children were enrolled in primary school by 2019?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["23.5", "91 percent"], "answerable": true},
+  {"id": "d10", "question": "How many tractors were imported in 2019?", "expected_filename": "eval_doc.pdf", "expected_keywords": [], "answerable": false},
+  {"id": "d11", "question": "What was Ethiopia's unemployment rate in 2018?", "expected_filename": "eval_doc.pdf", "expected_keywords": [], "answerable": false},
+  {"id": "d12", "question": "What percentage of Ethiopian farmers use irrigation?", "expected_filename": "eval_doc.pdf", "expected_keywords": [], "answerable": false},
+  {"id": "d13", "question": "What was the value of Ethiopia's coffee exports in 2019?", "expected_filename": "eval_doc.pdf", "expected_keywords": [], "answerable": false}
 ]
