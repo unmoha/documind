@@ -1,0 +1,8 @@
+[
+  {"id": "d1", "question": "What was Ethiopia's national poverty headcount ratio in 2015?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["23.5"], "answerable": true},
+  {"id": "d2", "question": "What was Ethiopia's national poverty headcount ratio in 2004?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["38.7"], "answerable": true},
+  {"id": "d3", "question": "To what level did urban poverty fall by 2016?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["14.8"], "answerable": true},
+  {"id": "d4", "question": "What did rural poverty fall to between 2011 and 2016?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["25.6"], "answerable": true},
+  {"id": "d5", "question": "What was Ethiopia's average annual growth rate from 2003 to 2010?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["11.4"], "answerable": true},
+  {"id": "d6", "question": "To what percentage did primary school enrollment rise by 2019?", "expected_filename": "eval_doc.pdf", "expected_keywords": ["91 percent"], "answerable": true}
+]
