@@ -13,7 +13,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument(
-        "--top-k-values", default="4,6,8,10",
+        "--top-k-values",
+        default="4,6,8,10",
         help="Comma-separated top_k values to compare.",
     )
     args = parser.parse_args()
@@ -58,27 +59,19 @@ def main() -> None:
 
         for case, result in answerable:
             text = " ".join(chunk.text for chunk in result.chunks[:k]).lower()
-            found = [
-                keyword.lower() in text
-                for keyword in case.expected_keywords
-            ]
+            found = [keyword.lower() in text for keyword in case.expected_keywords]
             if found and all(found):
                 complete += 1
             total_keywords += len(found)
             found_keywords += sum(found)
 
         recall = found_keywords / max(1, total_keywords)
-        print(
-            f"{k:>5} | {complete}/{len(answerable)}"
-            f"{'':<13} | {recall:.1%}"
-        )
+        print(f"{k:>5} | {complete}/{len(answerable)}{'':<13} | {recall:.1%}")
 
     print("\nUNANSWERABLE QUESTIONS")
     print("These scores show retrieval similarity, not proof of false evidence.")
     for case, result in unanswerable:
-        print(
-            f"{case.id}: best_score={result.best_score or 0.0:.3f}"
-        )
+        print(f"{case.id}: best_score={result.best_score or 0.0:.3f}")
 
 
 if __name__ == "__main__":
